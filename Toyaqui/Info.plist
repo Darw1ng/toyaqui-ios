@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>es-MX</string>
+	<key>CFBundleDisplayName</key>
+	<string>Toyaquí</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>ToyaquiServerURL</key>
+	<string>$(TOYAQUI_SERVER_URL)</string>
+	<!-- Solo HTTPS estándar: no requiere documentación de exportación de cifrado. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<!-- Ligas toyaqui://app/historial (ver DeepLink). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>mx.toyaqui.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>toyaqui</string>
+			</array>
+		</dict>
+	</array>
+	<!-- Ubicación solo al checar, al confirmar permanencia o al marcar una geocerca (GeoBridge). -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Toyaquí usa tu ubicación solo en el momento de checar entrada o salida, para confirmar que estás en tu lugar de trabajo. No te rastrea durante el día.</string>
+	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
+	<dict>
+		<key>Checar</key>
+		<string>Para validar tu checada se necesita tu ubicación precisa: con la aproximada no se puede saber si estás dentro de tu sucursal.</string>
+	</dict>
+	<!-- Verificación facial al checar y fotos de evidencia. -->
+	<key>NSCameraUsageDescription</key>
+	<string>Toyaquí usa la cámara para verificar tu rostro al checar y para tomar fotos de evidencia de tus visitas.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Para adjuntar fotos a tus justificantes y visitas.</string>
+	<!-- Acciones rápidas del ícono (mantener presionado en la pantalla de inicio). Ver QuickAction. -->
+	<key>UIApplicationShortcutItems</key>
+	<array>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>mx.toyaqui.app.punch</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Checar</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>mappin.and.ellipse</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>mx.toyaqui.app.history</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Historial</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>clock.arrow.circlepath</string>
+		</dict>
+		<dict>
+			<key>UIApplicationShortcutItemType</key>
+			<string>mx.toyaqui.app.visits</string>
+			<key>UIApplicationShortcutItemTitle</key>
+			<string>Visitas</string>
+			<key>UIApplicationShortcutItemIconSymbolName</key>
+			<string>point.topleft.down.to.point.bottomright.curvepath</string>
+		</dict>
+	</array>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>Default Configuration</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchLogo</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<true/>
+	</dict>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleLightContent</string>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<true/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>

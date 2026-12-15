@@ -1,0 +1,56 @@
+# Proyecto de Xcode de la app Toyaquí para iPhone y iPad. El .xcodeproj no se versiona: lo genera
+# XcodeGen (brew install xcodegen && xcodegen generate). Ver README.md.
+name: Toyaqui
+options:
+  bundleIdPrefix: mx.toyaqui
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: es
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    # Servidor que abre la app (se puede cambiar al compilar).
+    TOYAQUI_SERVER_URL: "https://toyaqui.com.mx"
+targets:
+  Toyaqui:
+    type: application
+    platform: iOS
+    sources:
+      - path: Toyaqui
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: mx.toyaqui.app
+        PRODUCT_NAME: Toyaqui
+        INFOPLIST_FILE: Toyaqui/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+  ToyaquiTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ToyaquiTests
+    dependencies:
+      - target: Toyaqui
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: mx.toyaqui.app.tests
+schemes:
+  Toyaqui:
+    build:
+      targets:
+        Toyaqui: all
+        ToyaquiTests: [test]
+    test:
+      config: Debug
+      targets:
+        - ToyaquiTests
+    archive:
+      config: Release
