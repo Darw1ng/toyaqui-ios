@@ -115,6 +115,16 @@ final class WebViewController: UIViewController {
     // MARK: Página actual
 
     private func updateForCurrentPage() {
+        // Las ligas internas de la web (React Router) no pasan por decidePolicyFor: si una lleva a una
+        // página que la app no abre (alta de negocios, presentación), se regresa a la anterior.
+        if let current = webView?.url {
+            let decision = LinkPolicy.decide(server: serverURL, url: current)
+            if decision == .ignore || decision == .unavailable {
+                if webView.canGoBack { webView.goBack() } else { webView.load(URLRequest(url: url(for: "/entrar"))) }
+                if decision == .unavailable { handle(decision, url: current) }
+                return
+            }
+        }
         let path = currentPath() ?? ""
         // Kiosko (tablet en la sucursal): la pantalla no se apaga.
         UIApplication.shared.isIdleTimerDisabled = path == "/kiosko" || path.hasPrefix("/kiosko/")

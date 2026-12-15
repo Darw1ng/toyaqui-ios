@@ -26,6 +26,14 @@ final class LinkPolicyTests: XCTestCase {
         XCTAssertEqual(d("https://notstripe.com/"), .browser)
     }
 
+    /// El alta de negocios no está en la app (no se crean cuentas en ella, App Store 5.1.1).
+    func testBusinessSignupIsUnavailable() {
+        XCTAssertEqual(d("https://toyaqui.com.mx/registro"), .unavailable)
+        XCTAssertEqual(d("https://toyaqui.com.mx/registro?plan=business"), .unavailable)
+        XCTAssertEqual(d("https://toyaqui.com.mx/invitacion/abc"), .inApp)
+        XCTAssertEqual(d("https://toyaqui.com.mx/registros"), .inApp)
+    }
+
     func testMarketingPagesAreNotOpened() {
         XCTAssertEqual(d("https://toyaqui.com.mx/como-funciona"), .ignore)
         XCTAssertEqual(d("https://toyaqui.com.mx/como-funcionaX"), .inApp)
